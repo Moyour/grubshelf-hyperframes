@@ -1,0 +1,51 @@
+/* ============================================================
+   GrubShelf — Webfonts
+   Outfit (display) · Inter (UI/body) · IBM Plex Mono (technical)
+   are bundled from the iOS app's Fonts/ directory.
+   Patrick Hand (signature accent) is loaded from Google Fonts —
+   it is the brand's handwritten voice on grocery items & notes
+   and was never bundled in the iOS target.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap');
+
+/* Outfit — variable display face (headlines, hero, wordmark) */
+@font-face {
+  font-family: 'Outfit';
+  src: url('../fonts/Outfit-Variable.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Inter — variable UI / body / navigation face */
+@font-face {
+  font-family: 'Inter';
+  src: url('../fonts/Inter-Variable.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* IBM Plex Mono — technical accent: labels, eyebrows, expiry pills, data */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('../fonts/IBMPlexMono-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('../fonts/IBMPlexMono-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('../fonts/IBMPlexMono-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}

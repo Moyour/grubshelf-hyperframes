@@ -1,0 +1,129 @@
+/* ============================================================
+   GrubShelf — Color tokens
+   Source of truth: GrubShelf-iOS/DesignSystem/BrandColors.swift
+   + Assets.xcassets semantic colorsets (light/dark) + Brand Guide v2.
+
+   Two layers:
+   1. RAW palette — Teal / Amber / Neutral ramps + status hues.
+   2. SEMANTIC tokens — what you actually reference in UI. These
+      flip automatically in dark mode via [data-theme="dark"].
+
+   PRODUCT vs MARKETING accent:
+   - In the iOS product, the PRIMARY action color is DEEP TEAL
+     (--gs-brand-primary). Amber is a highlight/accent.
+   - On MARKETING surfaces, AMBER is the single "shout" CTA color.
+   Honor both — see README "Visual foundations".
+   ============================================================ */
+
+:root {
+  /* ---- RAW · Teal ramp (brand spine) ---- */
+  --gs-teal-900: #04342C;  /* hero fills, deepest ground (marketing "teal-deep") */
+  --gs-teal-800: #085041;  /* product primary action */
+  --gs-teal-700: #0A4D3E;
+  --gs-teal-600: #0F6E56;  /* "teal-mid" */
+  --gs-teal-500: #1D9E75;  /* success / fresh green */
+  --gs-teal-400: #2AB88A;
+  --gs-teal-300: #5DCAA5;  /* dark-mode primary */
+  --gs-teal-200: #9FE1CB;
+  --gs-teal-100: #C8EFE0;
+  --gs-teal-50:  #E1F5EE;  /* "mint" — dark-on-light text on teal */
+  --gs-teal-deeper: #021F1A; /* footer / deepest well */
+
+  /* ---- RAW · Amber ramp (energy / action highlight) ---- */
+  --gs-amber-900: #412402;  /* amber text on amber fills */
+  --gs-amber-800: #633806;
+  --gs-amber-700: #854F0B;
+  --gs-amber-600: #BA7517;  /* warning text / amber-deep (readable on light) */
+  --gs-amber-500: #E8A020;  /* the amber — primary CTA fill on marketing */
+  --gs-amber-400: #F0B442;
+  --gs-amber-300: #FAC775;
+  --gs-amber-200: #FDDEA0;
+  --gs-amber-100: #FAEEDA;  /* "cream" — warm marketing room tone */
+  --gs-amber-50:  #FDF6EA;
+
+  /* ---- RAW · Neutral ramp (warm grey, never pure) ---- */
+  --gs-neutral-900: #1A1A18;
+  --gs-neutral-800: #2C2C2A;
+  --gs-neutral-700: #444441;
+  --gs-neutral-600: #5F5E5A;
+  --gs-neutral-500: #888780;
+  --gs-neutral-400: #B4B2A9;
+  --gs-neutral-300: #D3D1C7;
+  --gs-neutral-200: #E8E6DE;
+  --gs-neutral-100: #F2F0EA;
+  --gs-neutral-50:  #F7F5F0;
+  --gs-white: #FFFFFF;
+
+  /* ---- RAW · Status hues ---- */
+  --gs-success: #1D9E75;
+  --gs-warning: #E8A020;
+  --gs-danger:  #E24B4A;
+  --gs-info:    #378ADD;
+
+  /* ---- RAW · Exploration accents (use sparingly) ---- */
+  --gs-warm-coral: #D4654A;
+  --gs-soft-plum:  #7B6B8D;
+
+  /* ============================================================
+     SEMANTIC tokens (LIGHT) — reference these in UI
+     ============================================================ */
+  --gs-background:        #F7F5F0;  /* app canvas (warm off-white) */
+  --gs-surface:           #FFFFFF;  /* cards, rows, sheets */
+  --gs-surface-sunken:    #F2F0EA;  /* inset wells, chips on surface */
+  --gs-border:            #E8E6DE;  /* hairline card borders */
+  --gs-border-strong:     #D3D1C7;
+
+  --gs-text-primary:      #1A1A18;  /* headings, body */
+  --gs-text-secondary:    #5F5E5A;  /* meta, supporting */
+  --gs-text-tertiary:     #888780;  /* captions, hints */
+  --gs-text-inverse:      #F2EFEA;  /* text on dark/brand fills */
+  --gs-text-on-brand:     #F2EFEA;  /* fixed light text on teal/amber wells */
+
+  --gs-brand-primary:     #085041;  /* PRODUCT primary action (teal) */
+  --gs-brand-primary-bg:  #FFFFFF;  /* tinted bg behind primary affordances */
+  --gs-brand-primary-soft:#E1F5EE;  /* soft teal wash */
+  --gs-accent:            #E8A020;  /* amber highlight / marketing CTA */
+  --gs-accent-text:       #412402;  /* text on amber fill */
+  --gs-accent-deep:       #BA7517;  /* readable amber on light bg */
+
+  /* status surfaces (tinted backgrounds for badges/pills) */
+  --gs-success-surface: rgba(29,158,117,0.10);
+  --gs-warning-surface: rgba(232,160,32,0.12);
+  --gs-danger-surface:  rgba(226,75,74,0.10);
+  --gs-info-surface:    rgba(55,138,221,0.10);
+
+  --gs-nav-active:   #085041;
+  --gs-nav-inactive: #888780;
+}
+
+/* ============================================================
+   SEMANTIC tokens (DARK) — iOS dark-mode colorsets
+   ============================================================ */
+[data-theme="dark"] {
+  --gs-background:        #1A1A18;
+  --gs-surface:           #2C2C2A;
+  --gs-surface-sunken:    #222220;
+  --gs-border:            #444441;
+  --gs-border-strong:     #5F5E5A;
+
+  --gs-text-primary:      #F2EFEA;
+  --gs-text-secondary:    #B4B2A9;
+  --gs-text-tertiary:     #888780;
+  --gs-text-inverse:      #1A1A18;
+  --gs-text-on-brand:     #F2EFEA;
+
+  --gs-brand-primary:     #5DCAA5;  /* lighter teal in dark */
+  --gs-brand-primary-bg:  #0E3A2E;
+  --gs-brand-primary-soft:#0A4D3E;
+  --gs-accent:            #F0B442;
+  --gs-accent-text:       #412402;
+  --gs-accent-deep:       #FAC775;
+
+  --gs-success-surface: rgba(29,158,117,0.15);
+  --gs-warning-surface: rgba(232,160,32,0.15);
+  --gs-danger-surface:  rgba(226,75,74,0.15);
+  --gs-info-surface:    rgba(55,138,221,0.15);
+
+  --gs-nav-active:   #5DCAA5;
+  --gs-nav-inactive: #888780;
+}

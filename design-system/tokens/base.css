@@ -1,0 +1,23 @@
+/* ============================================================
+   GrubShelf — light base resets (optional, safe defaults)
+   Kept minimal: tokens do the work. Sets the canvas + default
+   type so bare HTML in specimen cards looks on-brand.
+   ============================================================ */
+
+:root {
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+.gs-canvas {
+  background: var(--gs-background);
+  color: var(--gs-text-primary);
+  font-family: var(--gs-font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* selection echoes the brand: amber wash, deep amber text */
+::selection { background: var(--gs-accent); color: var(--gs-accent-text); }

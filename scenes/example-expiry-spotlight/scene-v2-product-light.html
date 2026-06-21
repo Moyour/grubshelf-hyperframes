@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<!--
+  GrubShelf × HyperFrames — Scene Composition
+  Archetype : Product / App (Light) (product-light)
+  Brief     : Feature spotlight: pantry expiry tracking
+  Variant   : 2
+  Generated : 2026-06-21T14:19:38.538Z
+
+  USAGE:
+    npx hyperframes validate product-/-app-(light)-v2.html
+    npx hyperframes render  product-/-app-(light)-v2.html
+
+  DESIGN TOKENS: frame.md
+  All --gs-* variables come from ../design-system/styles.css
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!--
+    HyperFrames meta — these attributes are read by the renderer:
+      data-frame-fps     : target frame rate
+      data-frame-width   : output width (px)
+      data-frame-height  : output height (px)
+      data-frame-bg      : fallback background color
+  -->
+  <div
+    id="hyperframes-meta"
+    data-frame-fps="60"
+    data-frame-width="1920"
+    data-frame-height="1080"
+    data-frame-bg="#F7F5F0"
+    data-frame-duration="4500"
+    style="display:none"
+  ></div>
+
+  <!-- GrubShelf design system tokens -->
+  <link rel="stylesheet" href="../design-system/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+
+  <style>
+    /* ── Reset & canvas ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #F7F5F0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* ── Scene root ── */
+    .scene {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      background: #F7F5F0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* ── Decorative geometry (brand-specific) ── */
+    .geo-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 2px solid #1D9E75;
+      opacity: 0.18;
+      pointer-events: none;
+    }
+    .geo-bar {
+      position: absolute;
+      background: #085041;
+      opacity: 0.22;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    /* ── Content column ── */
+    .content {
+      position: relative;
+      z-index: 10;
+      max-width: 820px;
+      padding: 0 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    /* ── Eyebrow / label ── */
+    .eyebrow {
+      font-family: 'IBM Plex Mono', ui-monospace, monospace;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #1D9E75;
+    }
+
+    /* ── Headline ── */
+    .headline {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 72px;
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -1.5px;
+      color: #1A1A18;
+    }
+    .headline .accent-word {
+      color: #1D9E75;
+    }
+
+    /* ── Subhead ── */
+    .subhead {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 24px;
+      font-weight: 400;
+      line-height: 1.55;
+      color: #444441;
+      max-width: 580px;
+    }
+
+    /* ── CTA row ── */
+    .cta-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 8px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #085041;
+      color: #FFFFFF;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      padding: 16px 32px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: transparent;
+      color: #1A1A18;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      font-weight: 500;
+      opacity: 0.7;
+    }
+
+    /* ── Right panel — product mockup ── */
+    .panel {
+      position: absolute;
+      right: 120px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 380px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 10;
+    }
+
+    /* ── PantryCard clone (token-matched) ── */
+    .pantry-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(26,26,24,0.10);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+    }
+    .pantry-card .emoji-tile {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+    .pantry-card .item-name {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      color: #1A1A18;
+      line-height: 1.2;
+    }
+    .pantry-card .item-meta {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      color: #5F5E5A;
+      margin-top: 3px;
+    }
+    .pantry-card .badge {
+      margin-left: auto;
+      flex-shrink: 0;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: undefined;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+    .badge-good     { background: rgba(29,158,117,0.15); color: #1D9E75; }
+    .badge-expiring { background: rgba(232,160,32,0.18); color: #BA7517; }
+    .badge-expired  { background: rgba(226,75,74,0.14); color: #E24B4A; }
+
+    /* ── MetricTile row ── */
+    .metric-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .metric-tile {
+      background: #FFFFFF;
+      border: 1px solid rgba(26,26,24,0.08);
+      border-radius: 16px;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+    }
+    .metric-tile.selected {
+      border-color: #1D9E75;
+      box-shadow: 0 8px 16px rgba(29,158,117,0.18);
+    }
+    .metric-val {
+      font-family: 'IBM Plex Mono', ui-monospace, monospace;
+      font-size: 24px;
+      font-weight: 700;
+      color: #1A1A18;
+      letter-spacing: -0.5px;
+    }
+    .metric-label {
+      font-family: 'IBM Plex Mono', ui-monospace, monospace;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #5F5E5A;
+    }
+
+    /* ── Wordmark ── */
+    .wordmark {
+      position: absolute;
+      top: 52px;
+      left: 72px;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.6px;
+      color: #1D9E75;
+      z-index: 20;
+    }
+    .wordmark .dot {
+      color: #1A1A18;
+      opacity: 0.55;
+    }
+
+    /* ── HyperFrames animation classes ── */
+    /* Used via data-frame-in attributes — GSAP/WAAPI will pick these up */
+    [data-frame-in] { opacity: 0; }
+  </style>
+</head>
+<body>
+<div class="scene" id="scene-root">
+
+  <!-- ── Wordmark ── -->
+  <div
+    class="wordmark"
+    data-frame-in="fade"
+    data-frame-start="0"
+    data-frame-duration="400"
+    data-frame-easing="cubicBezier(0.22,1,0.36,1)"
+  >grubshelf<span class="dot">.</span></div>
+
+  <!-- ── Decorative geometry ── -->
+  <div class="geo-ring" style="width:640px;height:640px;right:-180px;top:-140px;"></div>
+  <div class="geo-ring" style="width:320px;height:320px;right:60px;bottom:-80px;border-color:#085041;opacity:0.12;"></div>
+  <div class="geo-bar"  style="width:4px;height:240px;left:50px;top:180px;background:#1D9E75;opacity:0.28;"></div>
+  <div class="geo-bar"  style="width:60px;height:3px;bottom:120px;right:480px;background:#085041;opacity:0.35;"></div>
+
+  <!-- ── Left: Content ── -->
+  <div class="content">
+
+    <!-- Eyebrow label -->
+    <div
+      class="eyebrow"
+      data-frame-in="slide-up"
+      data-frame-start="80"
+      data-frame-duration="500"
+      data-frame-from="translateY(12px)"
+      data-frame-opacity-from="0"
+      data-frame-easing="cubicBezier(0.22,1,0.36,1)"
+    >FEATURE SPOTLIGHT</div>
+
+    <!-- Headline -->
+    <h1
+      class="headline"
+      data-frame-in="slide-up"
+      data-frame-start="180"
+      data-frame-duration="650"
+      data-frame-from="translateY(20px)"
+      data-frame-opacity-from="0"
+      data-frame-easing="cubicBezier(0.22,1,0.36,1)"
+    >Feature spotlight</h1>
+
+    <!-- Subhead -->
+    <p
+      class="subhead"
+      data-frame-in="slide-up"
+      data-frame-start="280"
+      data-frame-duration="650"
+      data-frame-from="translateY(16px)"
+      data-frame-opacity-from="0"
+      data-frame-easing="cubicBezier(0.22,1,0.36,1)"
+    >see what you have. use what you bought.</p>
+
+    <!-- CTA row -->
+    <div
+      class="cta-row"
+      data-frame-in="slide-up"
+      data-frame-start="380"
+      data-frame-duration="500"
+      data-frame-from="translateY(12px)"
+      data-frame-opacity-from="0"
+      data-frame-easing="cubicBezier(0.22,1,0.36,1)"
+    >
+      <button class="btn-primary">try grubshelf →</button>
+      <span class="btn-ghost">see how it works</span>
+    </div>
+
+  </div>
+
+  <!-- ── Right: Product panel ── -->
+  <div class="panel">
+
+    <!-- MetricTile row (Glide in, staggered) -->
+    <div class="metric-row">
+      <div
+      class="metric-tile selected"
+      data-frame-in="slide-up"
+      data-frame-start="280"
+      data-frame-duration="650"
+      data-frame-from="translateY(14px)"
+      data-frame-opacity-from="0"
+      data-frame-easing="cubicBezier(0.22,1,0.36,1)"
+    >
+      <div class="metric-val">47</div>
+      <div class="metric-label">Items tracked</div>
+    </div>
+      <div
+      class="metric-tile "
+      data-frame-in="slide-up"
+      data-frame-start="380"
+      data-frame-duration="650"
+      data-frame-from="translateY(14px)"
+      data-frame-opacity-from="0"
+      data-frame-easing="cubicBezier(0.22,1,0.36,1)"
+    >
+      <div class="metric-val">3</div>
+      <div class="metric-label">Expiring soon</div>
+    </div>
+      <div
+      class="metric-tile "
+      data-frame-in="slide-up"
+      data-frame-start="480"
+      data-frame-duration="650"
+      data-frame-from="translateY(14px)"
+      data-frame-opacity-from="0"
+      data-frame-easing="cubicBezier(0.22,1,0.36,1)"
+    >
+      <div class="metric-val">$12</div>
+      <div class="metric-label">Saved this week</div>
+    </div>
+    </div>
+
+    <!-- PantryCard items (Hush reveal, staggered) -->
+    <div
+      class="pantry-card"
+      data-frame-in="hush"
+      data-frame-start="380"
+      data-frame-duration="700"
+      data-frame-from="translateY(8px)"
+      data-frame-opacity-from="0"
+      data-frame-easing="cubicBezier(0.22,1,0.36,1)"
+    >
+      <div class="emoji-tile" style="background:rgba(29,158,117,0.12)">🥚</div>
+      <div style="flex:1;min-width:0">
+        <div class="item-name">Free-range eggs</div>
+        <div class="item-meta">12 · exp 3 days</div>
+      </div>
+      <span class="badge badge-expiring">Soon</span>
+    </div>
+    <div
+      class="pantry-card"
+      data-frame-in="hush"
+      data-frame-start="480"
+      data-frame-duration="700"
+      data-frame-from="translateY(8px)"
+      data-frame-opacity-from="0"
+      data-frame-easing="cubicBezier(0.22,1,0.36,1)"
+    >
+      <div class="emoji-tile" style="background:rgba(29,158,117,0.12)">🥛</div>
+      <div style="flex:1;min-width:0">
+        <div class="item-name">Organic whole milk</div>
+        <div class="item-meta">1.5 L · exp 6 days</div>
+      </div>
+      <span class="badge badge-good">Good</span>
+    </div>
+    <div
+      class="pantry-card"
+      data-frame-in="hush"
+      data-frame-start="580"
+      data-frame-duration="700"
+      data-frame-from="translateY(8px)"
+      data-frame-opacity-from="0"
+      data-frame-easing="cubicBezier(0.22,1,0.36,1)"
+    >
+      <div class="emoji-tile" style="background:rgba(29,158,117,0.12)">🥬</div>
+      <div style="flex:1;min-width:0">
+        <div class="item-name">Baby spinach</div>
+        <div class="item-meta">120 g · exp yesterday</div>
+      </div>
+      <span class="badge badge-expired">Expired</span>
+    </div>
+
+  </div>
+
+</div>
+
+<!--
+  ── HyperFrames adapter hint ────────────────────────────────────────────────
+  This composition targets the GSAP adapter (bundled with HyperFrames).
+  data-frame-in values:
+    "slide-up"  → translateY from → 0, opacity 0 → 1  (Glide archetype)
+    "fade"      → opacity 0 → 1                        (Snap archetype)
+    "hush"      → translateY(8px) → 0, opacity 0 → 1  (Hush archetype)
+
+  All timings are in milliseconds.
+  Install skill: npx skills add heygen-com/hyperframes --all
+  Validate:  npx hyperframes validate <file>
+  Render:    npx hyperframes render   <file>
+-->
+</body>
+</html>

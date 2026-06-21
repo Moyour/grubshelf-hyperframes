@@ -1,0 +1,14 @@
+{
+  "name": "grubshelf-hyperframes",
+  "version": "1.0.0",
+  "description": "GrubShelf branded video scene generator — built on HeyGen HyperFrames",
+  "type": "module",
+  "scripts": {
+    "generate": "node scripts/generate-scenes.js",
+    "setup": "bun install && npx skills add heygen-com/hyperframes --all"
+  },
+  "dependencies": {},
+  "engines": {
+    "node": ">=18"
+  }
+}

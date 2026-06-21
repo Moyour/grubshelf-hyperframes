@@ -1,0 +1,57 @@
+/* ============================================================
+   GrubShelf — Spacing, radius, shadow & layout tokens
+   Source: GrubShelf-iOS/DesignSystem/Spacing.swift + Shadow.swift
+
+   Spacing is an 8pt-ish scale with a few semantic in-betweens
+   the app actually uses (5, 10, 14). Names mirror AppSpacing.
+   ============================================================ */
+
+:root {
+  /* ---- Core spacing scale (points = px) ---- */
+  --gs-space-micro:   2px;   /* paired meta lines, tiny insets        */
+  --gs-space-compact: 4px;   /* tight label stacks, grid cell gap     */
+  --gs-space-dense:   6px;   /* dense list-row rhythm                 */
+  --gs-space-sm:      8px;   /* secondary stack spacing, banners      */
+  --gs-space-md:      10px;  /* compact control rhythm (badges, toast)*/
+  --gs-space-row:     12px;  /* default gap between primary rows      */
+  --gs-space-screen:  16px;  /* screen edge margins / card padding    */
+  --gs-space-section: 24px;  /* gap between major sections            */
+  --gs-space-32:      32px;
+  --gs-space-40:      40px;  /* breathing room, scroll spacers        */
+  --gs-space-48:      48px;
+  --gs-space-64:      64px;
+  --gs-space-80:      80px;
+
+  /* ---- Touch & component sizing ---- */
+  --gs-touch-min:        44px;  /* minimum hit target (a11y)          */
+  --gs-icon-size-sm:     36px;
+  --gs-icon-size-md:     40px;
+  --gs-icon-size-lg:     48px;
+  --gs-fab-clearance:    72px;  /* scroll inset under floating + btn  */
+
+  /* ---- Radii ---- */
+  --gs-radius-badge:  8px;    /* status chips, calendar cells         */
+  --gs-radius-button: 12px;   /* buttons, inputs                      */
+  --gs-radius-banner: 14px;   /* inline strips, review CTA            */
+  --gs-radius-card:   16px;   /* cards, list rows, sheets             */
+  --gs-radius-icon:   10px;   /* icon tiles                           */
+  --gs-radius-hero:   24px;   /* large containers, summary wells      */
+  --gs-radius-full:   999px;  /* pills, avatars, capsules             */
+
+  /* ---- Shadows ---- */
+  /* Default card lift — subtle, warm-neutral, never heavy */
+  --gs-shadow-card:     0 2px 4px rgba(0,0,0,0.08);
+  --gs-shadow-pill:     0 1px 3px rgba(0,0,0,0.06);
+  /* Rare elevated hero surface (summary strip) */
+  --gs-shadow-elevated: 0 6px 14px rgba(0,0,0,0.06);
+  /* Soft teal-tinted lift for selected metric tiles */
+  --gs-shadow-selected: 0 8px 16px rgba(29,158,117,0.12);
+
+  /* ---- Motion (Brand Guide v2 · Motion section) ----
+     Three archetypes: Glide (settling), Snap (confirm), Hush (reveal) */
+  --gs-ease-standard: cubic-bezier(0.22, 1, 0.36, 1); /* @kind other */ /* soft start, decisive finish */
+  --gs-dur-glide:  650ms;  /* @kind other */ /* items entering / settling */
+  --gs-dur-snap:   240ms;  /* @kind other */ /* confirmations, checks, badge pops */
+  --gs-dur-hush:   700ms;  /* @kind other */ /* scroll reveal: opacity + small lift */
+  --gs-stagger:    100px;  /* list stagger 80–120ms (use 100ms)  */
+}
