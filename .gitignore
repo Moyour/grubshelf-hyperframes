@@ -6,3 +6,5 @@ renders/
 .env
 __pycache__/
 __pycache__/
+ltx-clips/
+__pycache__/
