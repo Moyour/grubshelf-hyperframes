@@ -4,3 +4,5 @@ node_modules/
 *.mov
 renders/
 .env
+__pycache__/
+__pycache__/
